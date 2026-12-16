@@ -13,9 +13,9 @@ export default {
     theme: {
         container: {
             center: true,
-            padding: '2rem',
+            padding: '1.5rem',
             screens: {
-                '2xl': '1400px'
+                '2xl': '1180px'
             }
         },
         extend: {
@@ -53,21 +53,35 @@ export default {
                     DEFAULT: 'hsl(var(--card))',
                     foreground: 'hsl(var(--card-foreground))'
                 },
-                sidebar: {
-                    DEFAULT: 'hsl(var(--sidebar-background))',
-                    foreground: 'hsl(var(--sidebar-foreground))',
-                    primary: 'hsl(var(--sidebar-primary))',
-                    'primary-foreground': 'hsl(var(--sidebar-primary-foreground))',
-                    accent: 'hsl(var(--sidebar-accent))',
-                    'accent-foreground': 'hsl(var(--sidebar-accent-foreground))',
-                    border: 'hsl(var(--sidebar-border))',
-                    ring: 'hsl(var(--sidebar-ring))'
+                /* Direct Design System Brand Tokens */
+                brand: {
+                    bg: 'var(--bg)',
+                    surface: 'var(--surface)',
+                    'surface-2': 'var(--surface-2)',
+                    text: 'var(--text)',
+                    'text-2': 'var(--text-2)',
+                    muted: 'var(--muted)',
+                    border: 'var(--border)',
+                    'border-strong': 'var(--border-strong)',
+                    green: 'var(--green)',
+                    'green-bright': 'var(--green-bright)',
+                    'green-soft': 'var(--green-soft)',
+                    'green-dark': 'var(--green-dark)',
+                    info: 'var(--info)',
+                    warning: 'var(--warning)',
+                    error: 'var(--error)'
                 }
             },
             borderRadius: {
-                lg: 'var(--radius)',
-                md: 'calc(var(--radius) - 2px)',
-                sm: 'calc(var(--radius) - 4px)'
+                sm: 'var(--radius-sm)',
+                md: 'var(--radius-md)',
+                lg: 'var(--radius-lg)',
+                xl: 'var(--radius-xl)'
+            },
+            boxShadow: {
+                sm: 'var(--shadow-sm)',
+                md: 'var(--shadow-md)',
+                lg: 'var(--shadow-lg)'
             },
             keyframes: {
                 'accordion-down': {
@@ -90,35 +104,20 @@ export default {
                     from: { transform: 'translateX(100%)' },
                     to: { transform: 'translateX(0)' }
                 },
-                'gradient-x': {
-                    '0%, 100%': {
-                        'background-size': '200% 200%',
-                        'background-position': 'left center'
-                    },
-                    '50%': {
-                        'background-size': '200% 200%',
-                        'background-position': 'right center'
-                    }
+                'atlas-pulse': {
+                    '0%, 100%': { transform: 'scale(1)' },
+                    '50%': { transform: 'scale(1.1)' }
                 },
-                'glow': {
-                    '0%, 100%': {
-                        'box-shadow': '0 0 10px  rgba(77, 136, 248, 0.3), 0 0 20px rgba rgba(77, 136, 248, 0.2)'
-                    },
-                    '50%': {
-                        'box-shadow': '0 0 20px  rgba(77, 136, 248, 0.6), 0 0 40px  rgba(77, 136, 248, 0.4)'
-                    }
+                'atlas-float': {
+                    '0%, 100%': { transform: 'translateY(4px)' },
+                    '50%': { transform: 'translateY(-8px)' }
                 },
-                'float': {
-                    '0%, 100%': {
-                        transform: 'translateY(0)'
-                    },
-                    '50%': {
-                        transform: 'translateY(-15px)'
-                    }
-                },
-                'spin-slow': {
-                    from: { transform: 'rotate(0deg)' },
+                'atlas-spin': {
                     to: { transform: 'rotate(360deg)' }
+                },
+                'cursor-breath': {
+                    '0%, 100%': { transform: 'scale(0.9)', opacity: '0.5' },
+                    '50%': { transform: 'scale(1.1)', opacity: '1' }
                 }
             },
             animation: {
@@ -127,16 +126,15 @@ export default {
                 'fade-in': 'fade-in 0.6s ease-out',
                 'fade-up': 'fade-up 0.5s ease-out',
                 'slide-in-right': 'slide-in-right 0.3s ease-out',
-                'gradient-x': 'gradient-x 10s ease infinite',
-                'glow': 'glow 3s ease-in-out infinite',
-                'float': 'float 6s ease-in-out infinite',
-                'spin-slow': 'spin-slow 30s linear infinite'
+                'pulse-slow': 'atlas-pulse 2s ease-in-out infinite',
+                'float': 'atlas-float 3s ease-in-out infinite',
+                'spin-slow': 'atlas-spin 20s linear infinite'
             },
             fontFamily: {
-                sans: ['Figtree', 'system-ui', 'sans-serif'],
-                display: ['Sora', 'system-ui', 'sans-serif'],
-                serif: ['Sora', 'system-ui', 'sans-serif'],
-                mono: ['JetBrains Mono', 'Consolas', 'monospace'],
+                sans: ["'Plus Jakarta Sans'", "system-ui", "-apple-system", "sans-serif"],
+                display: ["'Plus Jakarta Sans'", "system-ui", "-apple-system", "sans-serif"],
+                serif: ["'Instrument Serif'", "Georgia", "serif"],
+                mono: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "'JetBrains Mono'", "monospace"],
             }
         }
     },

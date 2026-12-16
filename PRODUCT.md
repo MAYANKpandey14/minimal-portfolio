@@ -25,3 +25,6 @@ Sleek, authoritative, high-performance, conversion-driven, precise.
 
 ## Accessibility & Inclusion
 WCAG AA contrast compliance, responsive layout across all device sizes, reduced motion support.
+
+## Design System Reference
+See [DESIGN.md](DESIGN.md) for the complete design system specification, design tokens, typography scales, component vocabulary, scribble guidelines, motion presets, and governance rules.

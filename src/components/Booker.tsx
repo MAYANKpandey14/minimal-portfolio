@@ -47,8 +47,8 @@ export default function Booker({
             cal("ui", {
                 theme: calTheme,
                 cssVarsPerTheme: {
-                    light: { "cal-brand": "#10B981" },
-                    dark: { "cal-brand": "#10B981" }
+                    light: { "cal-brand": "#08B982" },
+                    dark: { "cal-brand": "#08B982" }
                 },
                 hideEventTypeDetails: false,
                 layout: view
@@ -57,23 +57,23 @@ export default function Booker({
     }, [eventSlug, calTheme, view, isInView]);
 
     return (
-        <div ref={containerRef} className={`w-full h-[600px] ${className || ""}`}>
-            <div className="w-full h-full overflow-hidden glass-panel border border-border/20 shadow-lg relative flex items-center justify-center">
+        <div ref={containerRef} className={`w-full min-h-[580px] ${className || ""}`}>
+            <div className="w-full h-full overflow-hidden surface rounded-[20px] border border-[#e3e8e6] p-4 sm:p-6 shadow-sm relative flex items-center justify-center">
                 {isInView ? (
                     <Cal
                         key={calTheme}
                         namespace={eventSlug}
                         calLink={`${calUsername}/${eventSlug}`}
-                        style={{ width: "100%", height: "100%", overflow: "scroll" }}
+                        style={{ width: "100%", height: "100%", minHeight: "540px", overflow: "scroll" }}
                         config={{
                             layout: view,
                             theme: calTheme,
                         }}
                     />
                 ) : (
-                    <div className="flex flex-col items-center justify-center text-muted-foreground gap-3">
-                        <Calendar className="w-10 h-10 text-primary animate-pulse" />
-                        <span className="text-xs font-mono">Loading calendar scheduler...</span>
+                    <div className="flex flex-col items-center justify-center text-[#7d898d] gap-3 py-16">
+                        <Calendar className="w-10 h-10 text-[#08b982] animate-pulse" />
+                        <span className="text-xs font-medium">Loading calendar scheduler...</span>
                     </div>
                 )}
             </div>

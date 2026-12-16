@@ -1,158 +1,137 @@
+import { Search, Layout, Code, Rocket, ArrowRight } from 'lucide-react';
 
-import { cn } from "@/lib/utils";
-import { useScrollReveal } from "@/hooks/use-scroll-reveal";
+const timelineSteps = [
+  {
+    week: "Week 01",
+    phase: "Discovery & Strategy",
+    icon: Search,
+    description: "We pinpoint your ideal customer, audit competitors, and architect the high-converting offer structure."
+  },
+  {
+    week: "Week 02",
+    phase: "Design & Copy Flow",
+    icon: Layout,
+    description: "Interactive visual designs crafted to establish market prestige, overcome customer objections, and drive action."
+  },
+  {
+    week: "Week 03",
+    phase: "Build & Integration",
+    icon: Code,
+    description: "Fast, reliable build with 1-click inquiry routing (WhatsApp, forms, calendars) and sub-second page speeds."
+  },
+  {
+    week: "Week 04",
+    phase: "Launch & Go-Live",
+    icon: Rocket,
+    description: "Domain setup, Google search verification, and a recorded video walk-through so you are ready to take clients."
+  }
+];
 
 const HireMe = () => {
-  const { ref: headingRef, isVisible: headingVisible } = useScrollReveal({ threshold: 0.3 });
-  const { ref: contentRef, isVisible: contentVisible } = useScrollReveal({ threshold: 0.2 });
-
   return (
-    <section id="hire-me" className="section-container bg-transparent">
-      <div 
-        ref={headingRef}
-        className={cn(
-          "max-w-3xl mx-auto text-center mb-16 transition-all duration-700 ease-out",
-          headingVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-        )}
-      >
-        <div className="flex items-center justify-center gap-4">
-          <span className={cn("hidden sm:inline-block h-px bg-primary/40 transition-all duration-1000", headingVisible ? "w-10 sm:w-16" : "w-0")} />
-          <h2 className="section-heading my-0 font-display text-foreground">Why Work With Me</h2>
-          <span className={cn("hidden sm:inline-block h-px bg-primary/40 transition-all duration-1000", headingVisible ? "w-10 sm:w-16" : "w-0")} />
-        </div>
-        <p className="section-subheading font-sans mt-2">
-          A predictable, stress-free partnership focused on launching your web project on time and driving measurable business results.
-        </p>
-      </div>
-      
-      <div 
-        ref={contentRef}
-        className={cn(
-          "grid grid-cols-1 lg:grid-cols-2 gap-8 reveal-fade-up",
-          contentVisible && "visible"
-        )}
-      >
-        <div className="rounded-2xl p-7 md:p-8 bg-card/60 backdrop-blur-md border border-border/40 hover:border-primary/40 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group cursor-default">
-          <div className="flex items-center justify-between mb-6">
-            <span className="text-xs font-mono text-muted-foreground">
-              Value Proposition
-            </span>
-          </div>
-
-          <h3 className="text-xl md:text-2xl font-bold font-display text-foreground group-hover:text-primary transition-colors mb-3">
-            The Business Advantage
-          </h3>
-          
-          <p className="text-muted-foreground text-xs sm:text-sm mb-6 font-sans leading-relaxed">
-            Working with me means getting an experienced web designer & full-stack developer who understands both aesthetic craftsmanship and commercial conversion goals:
+    <section id="hire-me" className="py-16 sm:py-24 relative" aria-labelledby="hire-heading">
+      <div className="max-w-[1180px] mx-auto px-5 sm:px-8">
+        {/* Section Head */}
+        <div className="max-w-[760px] mb-12 sm:mb-16">
+          <div className="eyebrow mb-2.5">02 · Process &amp; Workflow</div>
+          <h2 id="hire-heading" className="section-title text-[#0b1720]">
+            A predictable 4-week path from kickoff to{' '}
+            <span className="display-accent">revenue.</span>
+          </h2>
+          <p className="body-lg mt-3.5">
+            Transparent milestones, direct communication, and a focused sprint with zero agency bureaucracy or missed deadlines.
           </p>
-          
-          <ul className="space-y-3 mb-6 font-sans">
-            {businessAdvantages.map((item, index) => (
-              <li key={index} className="flex items-start gap-2.5">
-                <span className="text-xs font-mono font-bold text-primary mt-0.5">✓</span>
-                <span className="text-xs font-medium text-foreground/90">{item}</span>
-              </li>
-            ))}
-          </ul>
-          
-          <div className="space-y-3 font-sans pt-4 border-t border-border/20">
-            <h4 className="font-bold font-display text-xs text-foreground uppercase tracking-wider">Guarantees You Get:</h4>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              {guarantees.map((g, index) => (
-                <div key={index} className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 flex-shrink-0" />
-                  <span className="text-xs font-mono text-muted-foreground">{g.text}</span>
-                </div>
-              ))}
+        </div>
+
+        {/* 4-Week Project Timeline + Editorial Scribble Accent (Design System Core Standard) */}
+        <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-8 items-start">
+          {/* Vertical Timeline Rail */}
+          <div className="surface surface-pad">
+            <div className="eyebrow mb-2">4-Week Structured Sprint</div>
+            <h3 className="card-title text-xl text-[#0b1720] mb-6">
+              How we take your project from kickoff to launch.
+            </h3>
+
+            <div className="timeline-rail">
+              {timelineSteps.map((step, sIdx) => {
+                const Icon = step.icon;
+                return (
+                  <div key={sIdx} className="timeline-event">
+                    <div className="timeline-node">
+                      <Icon size={16} />
+                    </div>
+                    <div className="p-4 rounded-xl border border-[#e3e8e6] bg-[#f7f8f7]">
+                      <div className="flex items-center justify-between text-xs font-bold text-[#7d898d]">
+                        <span className="text-[#087a5c] uppercase tracking-wider">{step.week}</span>
+                        <span className="text-[#0b1720] font-extrabold">{step.phase}</span>
+                      </div>
+                      <p className="small text-[#58656a] mt-1.5 leading-relaxed">
+                        {step.description}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
-          
-          <div className="mt-8">
-            <a 
-              href="#contact" 
-              className="inline-flex h-11 items-center justify-center rounded-full bg-primary px-8 text-xs font-semibold text-primary-foreground shadow-sm transition-all duration-200 hover:bg-primary/90 hover:scale-[1.02] active:scale-[0.98] w-full"
-            >
-              Get a Project Estimate
-            </a>
-          </div>
-        </div>
-        
-        <div className="rounded-2xl p-7 md:p-8 bg-card/60 backdrop-blur-md border border-border/40 hover:border-primary/40 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group cursor-default">
-          <div className="flex items-center justify-between mb-6">
-            <span className="text-xs font-mono text-muted-foreground">
-              4-Step Process
-            </span>
-          </div>
 
-          <h3 className="text-xl md:text-2xl font-bold font-display text-foreground group-hover:text-primary transition-colors mb-3">
-            The 4-Step Growth Process
-          </h3>
-          
-          <p className="text-muted-foreground text-xs sm:text-sm mb-6 font-sans leading-relaxed">
-            From initial strategy call to final production launch, your project follows a transparent workflow:
-          </p>
-          
-          <div className="space-y-4 font-sans">
-            {freelanceProcess.map((step, index) => (
-              <div key={index} className="flex items-start gap-3.5 group/step">
-                <div className="rounded-md bg-secondary/60 border border-border/30 px-2 py-0.5 flex-shrink-0 mt-0.5 group-hover/step:border-primary/40 transition-colors">
-                  <span className="text-xs font-mono font-bold text-primary">0{index + 1}</span>
-                </div>
-                <div>
-                  <h4 className="font-bold text-xs font-display text-foreground">{step.title}</h4>
-                  <p className="text-xs text-muted-foreground leading-relaxed mt-0.5">{step.description}</p>
+          {/* Editorial Philosophy Surface */}
+          <div className="surface surface-tinted surface-pad flex flex-col justify-between h-full min-h-[460px] relative overflow-hidden">
+            <div>
+              {/* Header with single purposeful editorial annotation */}
+              <div className="flex items-center justify-between mb-4">
+                <div className="eyebrow">Editorial Philosophy</div>
+                <div className="hidden sm:inline-flex items-center gap-1.5 text-[#087a5c] pointer-events-none select-none">
+                  <span className="scribble-word text-xl">systems &gt; pages</span>
+                  <svg className="scribble-svg w-[36px] h-[18px]" viewBox="0 0 80 40" aria-hidden="true">
+                    <path d="M 6 20 C 26 14, 52 14, 72 20 M 60 12 L 72 20 L 60 28" />
+                  </svg>
                 </div>
               </div>
-            ))}
-          </div>
-          
-          <div className="mt-8">
-            <a 
-              href="#contact" 
-              className="inline-flex h-11 items-center justify-center rounded-full border border-border/40 bg-card/40 px-8 text-xs font-semibold text-foreground shadow-xs transition-all duration-200 hover:bg-secondary/60 hover:border-border w-full"
-            >
-              Book Strategy Call
-            </a>
+
+              <div className="text-3xl sm:text-4xl lg:text-[40px] font-extrabold tracking-tight text-[#0b1720] leading-[1.1]">
+                Design it clean.<br />
+                Build it{' '}
+                <span className="scribble-wrap text-[#087a5c]">
+                  properly.
+                  <svg className="scribble-underline" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M2 12c18 5 32-3 47 1 18 4 30 1 49-4" />
+                  </svg>
+                </span>
+              </div>
+
+              <p className="body text-sm mt-5 text-[#58656a] leading-relaxed">
+                A good website is not just a digital business card. It is your best salesperson, working 24/7 with zero downtime to position your brand with prestige and convert inbound traffic.
+              </p>
+
+              <div className="mt-8 space-y-3 pt-6 border-t border-[#08b982]/20">
+                <div className="flex items-center gap-2 text-xs font-semibold text-[#087a5c]">
+                  <span className="scribble-word text-lg">make it useful</span>
+                  <span className="text-[#7d898d] font-normal">· zero filler, focus on clarity</span>
+                </div>
+                <div className="flex items-center gap-2 text-xs font-semibold text-[#087a5c]">
+                  <span className="scribble-word text-lg">ship on time</span>
+                  <span className="text-[#7d898d] font-normal">· weekly milestones with recorded demo reviews</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-8 pt-6 border-t border-[#08b982]/20">
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <span className="text-xs font-semibold text-[#087a5c]">
+                  Direct senior execution · Zero agency bloat
+                </span>
+                <a href="#contact" className="btn btn-dark w-full sm:w-auto justify-center">
+                  <span>Start your project now</span>
+                  <ArrowRight size={14} />
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
   );
 };
-
-const businessAdvantages = [
-  "Custom responsive web design built to convert leads",
-  "Sub-second page speeds for higher Google SEO rankings",
-  "Transparent communication with direct founder access",
-  "Clean React/TypeScript code built for long-term scalability",
-  "Seamless integration with analytics, CRMs & email capture"
-];
-
-const guarantees = [
-  { text: "100% On-Time Delivery Guarantee" },
-  { text: "Sub-Second Speed Pass" },
-  { text: "SSL & Security Included" },
-  { text: "Free 30-Day Support" }
-];
-
-const freelanceProcess = [
-  {
-    title: "Strategy & Discovery",
-    description: "We map your business targets, target audience, and key conversion actions."
-  },
-  {
-    title: "UX/UI Design & Prototyping",
-    description: "Bespoke wireframes and visual designs built for instant brand trust."
-  },
-  {
-    title: "Development & SEO Build",
-    description: "Engineering responsive React code with search engine optimization."
-  },
-  {
-    title: "Launch & Growth Tuning",
-    description: "Final quality testing, domain deployment, and conversion tracking setup."
-  }
-];
 
 export default HireMe;

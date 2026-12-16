@@ -1,24 +1,20 @@
 import { useState } from 'react';
-import { Mail, MessageSquare, Phone, ArrowUpRight } from 'lucide-react';
+import { Mail, MessageCircle, Clock, Calendar, CheckCircle, ArrowRight, Send } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { siteContent } from "@/data/content";
-import { cn } from "@/lib/utils";
-import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 
 const Contact = () => {
   const { toast } = useToast();
-  const { ref: headingRef, isVisible: headingVisible } = useScrollReveal({ threshold: 0.3 });
-  const { ref: contentRef, isVisible: contentVisible } = useScrollReveal({ threshold: 0.2 });
-  
   const [formData, setFormData] = useState({
     name: '',
     email: '',
-    subject: '',
-    message: ''
+    type: 'Marketing website',
+    brief: ''
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
     setFormData(prev => ({
       ...prev,
@@ -36,27 +32,30 @@ const Contact = () => {
       await sendEmail({
         name: formData.name,
         email: formData.email,
-        subject: formData.subject,
-        message: formData.message,
+        subject: `Project Inquiry: ${formData.type} - from ${formData.name}`,
+        message: `Project Type: ${formData.type}\n\nBrief:\n${formData.brief}`,
       });
 
+      setSubmitted(true);
       toast({
-        title: "Message sent successfully",
-        description: "Thank you for reaching out. I'll get back to you soon!",
+        title: "Enquiry captured",
+        description: "Thank you for reaching out. I'll get back to you within 12 hours!",
         duration: 5000,
       });
 
       setFormData({
         name: '',
         email: '',
-        subject: '',
-        message: ''
+        type: 'Marketing website',
+        brief: ''
       });
-    } catch (error: any) {
+
+      setTimeout(() => setSubmitted(false), 4000);
+    } catch (error: unknown) {
       console.error('Error sending email:', error);
       toast({
-        title: "Error sending message",
-        description: "There was a problem sending your message. Please try again later.",
+        title: "Error sending inquiry",
+        description: "There was a problem sending your message. Please reach out directly on WhatsApp or Email.",
         variant: "destructive",
         duration: 5000,
       });
@@ -66,202 +65,217 @@ const Contact = () => {
   };
 
   return (
-    <section 
-      id="contact" 
-      className="section-container"
-      aria-labelledby="contact-heading"
-    >
-      <div 
-        ref={headingRef}
-        className={cn(
-          "max-w-3xl mx-auto text-center mb-16 transition-all duration-700 ease-out",
-          headingVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-        )}
-      >
-        <h2 id="contact-heading" className="section-heading font-display">Let's Build Something Great</h2>
-        <p className="section-subheading mt-2">
-          Have a project in mind or want to discuss a new digital build? I'd love to hear from you.
-        </p>
-      </div>
-
-      <div 
-        ref={contentRef}
-        className={cn(
-          "grid grid-cols-1 lg:grid-cols-5 gap-12 reveal-fade-up",
-          contentVisible && "visible"
-        )}
-      >
-        <aside className="lg:col-span-2 space-y-6" aria-label="Contact information">
-          <div className="rounded-2xl p-7 bg-card/60 backdrop-blur-md border border-border/40 hover:border-primary/40 shadow-sm transition-all duration-300">
-            <div className="flex items-center justify-between mb-4">
-              <span className="text-xs font-mono text-muted-foreground">
-                Inquiries
-              </span>
-            </div>
-            <h3 className="text-xl md:text-2xl font-bold font-display mb-3 text-foreground">Contact Information</h3>
-            <p className="text-muted-foreground text-xs sm:text-sm font-sans leading-relaxed mb-6">
-              Have a project in mind or want to discuss a new digital build? Reach out directly via email or phone.
+    <section id="contact" className="py-16 sm:py-24 relative" aria-labelledby="contact-heading">
+      <div className="max-w-[1180px] mx-auto px-5 sm:px-8">
+        {/* Section Head with Design System Scribble Arrow */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16">
+          <div className="max-w-[760px]">
+            <div className="eyebrow mb-2.5">05 · Start a Project</div>
+            <h2 id="contact-heading" className="section-title text-[#0b1720]">
+              Every important action should end with a{' '}
+              <span className="display-accent">clear next step.</span>
+            </h2>
+            <p className="body-lg mt-3.5">
+              Ready to build a website that delivers results? Send your project brief below, schedule a quick discovery call, or drop a line on WhatsApp.
             </p>
+          </div>
 
-            <address className="space-y-4 not-italic font-sans pt-4 border-t border-border/20">
-              <div className="group flex items-start gap-3">
-                <div className="p-2 rounded-lg bg-secondary/50 border border-border/30 text-primary mt-0.5 group-hover:bg-primary/10 transition-colors flex-shrink-0">
-                  <Mail size={15} />
-                </div>
-                <div>
-                  <span className="text-[10px] font-mono text-muted-foreground uppercase tracking-wider block mb-0.5">Direct Email</span>
-                  <a
-                    href={`mailto:${siteContent.personal.email}`}
-                    className="text-sm font-bold text-foreground group-hover:text-primary transition-colors font-mono"
-                    aria-label={`Send email to ${siteContent.personal.email}`}
-                  >
-                    {siteContent.personal.email}
-                  </a>
-                </div>
+          <div className="flex items-center gap-6 self-start md:self-end">
+            <div className="scribble-arrow shrink-0 hidden sm:flex">
+              <span className="scribble-note">make it easy<br />to say hello.</span>
+              <svg className="scribble-svg w-[88px] h-[50px]" viewBox="0 0 96 54" aria-hidden="true">
+                <path d="M 10 14 C 36 12, 58 22, 78 42 M 65 38 L 78 42 L 74 29" />
+              </svg>
+            </div>
+
+            <div className="inline-flex items-center gap-2 text-xs font-bold text-[#087a5c] self-end sm:self-center">
+              <span className="w-2 h-2 rounded-full bg-[#08b982] animate-pulse" />
+              <span>Currently Accepting New Projects</span>
+            </div>
+          </div>
+        </div>
+
+        {/* 2-Column Contact Block */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+          {/* Left Column: Direct Outreach & Availability Info */}
+          <article className="surface surface-pad flex flex-col justify-between h-full">
+            <div>
+              <div className="component-label">
+                <div className="eyebrow">Direct Contact</div>
+                <span className="component-state">Available Now</span>
               </div>
+              <h3 className="card-title text-2xl text-[#0b1720] mb-3">
+                Let&apos;s build something useful together.
+              </h3>
+              <p className="body text-sm text-[#58656a] leading-relaxed mb-8">
+                I take on a limited number of client projects at a time to guarantee direct communication, rapid iteration, and senior-level execution from day one.
+              </p>
 
-              <div className="group flex items-start gap-3 pt-1">
-                <div className="p-2 rounded-lg bg-secondary/50 border border-border/30 text-primary mt-0.5 group-hover:bg-primary/10 transition-colors flex-shrink-0">
-                  <Phone size={15} />
-                </div>
-                <div>
-                  <span className="text-[10px] font-mono text-muted-foreground uppercase tracking-wider block mb-0.5">Phone / WhatsApp</span>
-                  <div className="flex flex-wrap items-center gap-2">
-                    <a
-                      href={siteContent.personal.whatsapp}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-sm font-bold text-foreground group-hover:text-primary transition-colors font-mono inline-flex items-center gap-1"
-                      aria-label={`Chat with Mayank on WhatsApp at ${siteContent.personal.phone}`}
-                    >
-                      <span>{siteContent.personal.phone}</span>
-                      <ArrowUpRight size={13} className="text-primary group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                    </a>
-                    <a
-                      href={siteContent.personal.whatsapp}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold font-mono uppercase tracking-wider bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/20 border border-emerald-500/20 transition-all"
-                      aria-label="Open WhatsApp Chat"
-                    >
-                      <span>Chat on WhatsApp</span>
-                    </a>
+              <div className="space-y-4">
+                <a 
+                  href={`mailto:${siteContent.personal.email}`}
+                  className="p-4 rounded-xl border border-[#e3e8e6] bg-[#f7f8f7] flex items-center gap-4 hover:border-[#08b982]/40 hover:bg-[#e8faf3]/30 transition-all group"
+                >
+                  <div className="icon-box shrink-0 group-hover:scale-105 group-hover:bg-[#08b982]/20 transition-all">
+                    <Mail size={18} />
+                  </div>
+                  <div>
+                    <strong className="text-xs font-bold uppercase tracking-wider text-[#7d898d] block">
+                      Email Directly
+                    </strong>
+                    <span className="text-sm font-semibold text-[#0b1720] group-hover:text-[#087a5c] transition-colors">
+                      {siteContent.personal.email}
+                    </span>
+                  </div>
+                </a>
+
+                <a 
+                  href={siteContent.personal.whatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-4 rounded-xl border border-[#e3e8e6] bg-[#f7f8f7] flex items-center gap-4 hover:border-[#08b982]/40 hover:bg-[#e8faf3]/30 transition-all group"
+                >
+                  <div className="icon-box shrink-0 group-hover:scale-105 group-hover:bg-[#08b982]/20 transition-all">
+                    <MessageCircle size={18} />
+                  </div>
+                  <div>
+                    <strong className="text-xs font-bold uppercase tracking-wider text-[#7d898d] block">
+                      WhatsApp Quick Chat
+                    </strong>
+                    <span className="text-sm font-semibold text-[#0b1720] group-hover:text-[#087a5c] transition-colors">
+                      {siteContent.personal.phone}
+                    </span>
+                  </div>
+                </a>
+
+                <div className="p-4 rounded-xl border border-[#e3e8e6] bg-[#f7f8f7] flex items-center gap-4">
+                  <div className="icon-box shrink-0">
+                    <Clock size={18} />
+                  </div>
+                  <div>
+                    <strong className="text-xs font-bold uppercase tracking-wider text-[#7d898d] block">
+                      Response Guarantee
+                    </strong>
+                    <span className="text-sm font-semibold text-[#0b1720]">
+                      Replies within 12 hours (Mon – Sat)
+                    </span>
                   </div>
                 </div>
               </div>
-            </address>
-          </div>
-
-          <div className="rounded-2xl p-6 border border-border/40 bg-card/60 backdrop-blur-md shadow-sm">
-            <div className="flex items-center gap-2 mb-2">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-              </span>
-              <h4 className="font-bold text-xs font-mono uppercase tracking-wider text-foreground">Current Availability</h4>
             </div>
-            <p className="text-xs text-muted-foreground leading-relaxed">
-              Currently taking on select client web projects. Schedule a call to discuss your goals and timeline.
-            </p>
-          </div>
-        </aside>
 
-        <div className="lg:col-span-3">
-          <form 
-            onSubmit={handleSubmit} 
-            className="rounded-2xl p-8 md:p-10 shadow-lg border border-border/40 bg-card/60 backdrop-blur-md hover:border-primary/30 transition-all duration-300"
-            aria-label="Contact form"
-          >
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-5 font-sans">
+            <div className="mt-8 pt-6 border-t border-[#e3e8e6]">
+              <div className="flex items-center gap-3">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#08b982] animate-ping" />
+                <span className="text-xs font-bold text-[#087a5c]">
+                  Next build window available: Immediate start
+                </span>
+              </div>
+            </div>
+          </article>
+
+          {/* Right Column: Structured Project Enquiry Form */}
+          <article className="surface surface-pad">
+            <div className="component-label mb-6">
+              <div className="eyebrow">Project Enquiry Form</div>
+              <span className="component-state text-[#087a5c]">Zero Obligation</span>
+            </div>
+
+            <form onSubmit={handleSubmit} className="space-y-5">
               <div>
-                <label htmlFor="name" className="block text-xs font-bold font-display mb-2 text-foreground">
-                  Name <span className="text-destructive" aria-label="required">*</span>
+                <label htmlFor="form-name" className="text-xs font-bold text-[#58656a] block mb-2">
+                  Your Name *
                 </label>
                 <input
-                  type="text"
-                  id="name"
+                  id="form-name"
                   name="name"
-                  autoComplete="name"
+                  type="text"
+                  required
                   value={formData.name}
                   onChange={handleChange}
-                  className="w-full px-4 py-2.5 text-xs border border-border/40 rounded-lg focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all bg-background/60 text-foreground"
-                  required
-                  aria-required="true"
-                  placeholder="Your full name"
+                  placeholder="e.g. Alex Henderson"
+                  className="w-full min-h-[48px] px-4 rounded-xl border border-[#d1dad6] bg-white text-[#0b1720] text-sm focus:outline-none focus:border-[#08b982] focus:ring-4 focus:ring-[#08b982]/12 transition-all"
                 />
               </div>
+
               <div>
-                <label htmlFor="email" className="block text-xs font-bold font-display mb-2 text-foreground">
-                  Email <span className="text-destructive" aria-label="required">*</span>
+                <label htmlFor="form-email" className="text-xs font-bold text-[#58656a] block mb-2">
+                  Work Email *
                 </label>
                 <input
-                  type="email"
-                  id="email"
+                  id="form-email"
                   name="email"
-                  autoComplete="email"
+                  type="email"
+                  required
                   value={formData.email}
                   onChange={handleChange}
-                  className="w-full px-4 py-2.5 text-xs border border-border/40 rounded-lg focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all bg-background/60 text-foreground"
-                  required
-                  aria-required="true"
-                  placeholder="you@example.com"
+                  placeholder="you@company.com"
+                  className="w-full min-h-[48px] px-4 rounded-xl border border-[#d1dad6] bg-white text-[#0b1720] text-sm focus:outline-none focus:border-[#08b982] focus:ring-4 focus:ring-[#08b982]/12 transition-all"
                 />
               </div>
-            </div>
 
-            <div className="mb-5 font-sans">
-              <label htmlFor="subject" className="block text-xs font-bold font-display mb-2 text-foreground">
-                Subject <span className="text-destructive" aria-label="required">*</span>
-              </label>
-              <input
-                type="text"
-                id="subject"
-                name="subject"
-                value={formData.subject}
-                onChange={handleChange}
-                className="w-full px-4 py-2.5 text-xs border border-border/40 rounded-lg focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all bg-background/60 text-foreground"
-                required
-                aria-required="true"
-                placeholder="Project overview or inquiry"
-              />
-            </div>
+              <div>
+                <label htmlFor="form-type" className="text-xs font-bold text-[#58656a] block mb-2">
+                  Project Type *
+                </label>
+                <select
+                  id="form-type"
+                  name="type"
+                  value={formData.type}
+                  onChange={handleChange}
+                  className="w-full min-h-[48px] px-4 rounded-xl border border-[#d1dad6] bg-white text-[#0b1720] text-sm focus:outline-none focus:border-[#08b982] focus:ring-4 focus:ring-[#08b982]/12 transition-all"
+                >
+                  <option value="Marketing website">Marketing Website (Launch / Rebrand)</option>
+                  <option value="Full-stack web application">Full-Stack Web Application (React / Next.js)</option>
+                  <option value="SaaS / product interface">SaaS or Product Dashboard UI</option>
+                  <option value="E-Commerce Storefront">E-Commerce Storefront (Shopify / Custom)</option>
+                  <option value="Design system">Design System &amp; Component Library</option>
+                </select>
+              </div>
 
-            <div className="mb-6 font-sans">
-              <label htmlFor="message" className="block text-xs font-bold font-display mb-2 text-foreground">
-                Message <span className="text-destructive" aria-label="required">*</span>
-              </label>
-              <textarea
-                id="message"
-                name="message"
-                value={formData.message}
-                onChange={handleChange}
-                rows={4}
-                className="w-full px-4 py-2.5 text-xs border border-border/40 rounded-lg focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all bg-background/60 text-foreground resize-none"
-                required
-                aria-required="true"
-                placeholder="Tell me about your business goals and target timeline..."
-              ></textarea>
-            </div>
+              <div>
+                <label htmlFor="form-brief" className="text-xs font-bold text-[#58656a] block mb-2">
+                  Project Brief &amp; Goals *
+                </label>
+                <textarea
+                  id="form-brief"
+                  name="brief"
+                  required
+                  rows={4}
+                  value={formData.brief}
+                  onChange={handleChange}
+                  placeholder="Tell me about what you are trying to build, key deadlines, or existing website URLs..."
+                  className="w-full p-4 rounded-xl border border-[#d1dad6] bg-white text-[#0b1720] text-sm focus:outline-none focus:border-[#08b982] focus:ring-4 focus:ring-[#08b982]/12 transition-all resize-y"
+                />
+              </div>
 
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className="inline-flex h-11 items-center justify-center rounded-lg bg-primary px-8 text-xs font-semibold text-primary-foreground shadow-xs transition-all duration-200 hover:bg-primary/90 hover:scale-[1.01] active:scale-[0.99] w-full disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
-              aria-describedby="submit-status"
-            >
-              {isSubmitting ? (
-                <>
-                  <svg className="animate-spin -ml-1 mr-3 h-4 w-4 text-primary-foreground" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true">
-                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                  </svg>
-                  <span id="submit-status">Sending Message...</span>
-                </>
-              ) : (
-                <span id="submit-status">Send Message</span>
-              )}
-            </button>
-          </form>
+              <div className="pt-2">
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className={`btn w-full justify-center !min-h-[48px] text-sm font-bold ${
+                    submitted 
+                      ? 'bg-[#08b982] text-white' 
+                      : 'btn-dark'
+                  }`}
+                >
+                  {submitted ? (
+                    <span className="inline-flex items-center gap-2">
+                      <CheckCircle size={16} />
+                      Enquiry captured successfully!
+                    </span>
+                  ) : isSubmitting ? (
+                    <span>Sending brief...</span>
+                  ) : (
+                    <span className="inline-flex items-center gap-2">
+                      <span>Send project enquiry</span>
+                      <Send size={14} />
+                    </span>
+                  )}
+                </button>
+              </div>
+            </form>
+          </article>
         </div>
       </div>
     </section>

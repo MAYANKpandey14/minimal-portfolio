@@ -9,17 +9,21 @@ export const measurePerformance = (name: string) => {
       
       // Report to analytics if available
       if (typeof window !== 'undefined' && 'gtag' in window) {
-        (window as any).gtag('event', 'timing_complete', {
-          name,
-          value: Math.round(duration)
-        });
+        (window as Window & { gtag?: (event: string, action: string, params: Record<string, unknown>) => void }).gtag?.(
+          'event',
+          'timing_complete',
+          {
+            name,
+            value: Math.round(duration)
+          }
+        );
       }
     }
   };
 };
 
 // Debounce utility for performance optimization
-export const debounce = <T extends (...args: any[]) => any>(
+export const debounce = <T extends (...args: unknown[]) => unknown>(
   func: T,
   wait: number
 ): ((...args: Parameters<T>) => void) => {
@@ -32,7 +36,7 @@ export const debounce = <T extends (...args: any[]) => any>(
 };
 
 // Throttle utility for scroll/resize events
-export const throttle = <T extends (...args: any[]) => any>(
+export const throttle = <T extends (...args: unknown[]) => unknown>(
   func: T,
   limit: number
 ): ((...args: Parameters<T>) => void) => {
@@ -69,7 +73,7 @@ export const trackWebVitals = () => {
     // Track First Input Delay (FID)
     new PerformanceObserver((list) => {
       const entries = list.getEntries();
-      entries.forEach((entry: any) => {
+      entries.forEach((entry: PerformanceEntry & { processingStart?: number }) => {
         if (entry.processingStart) {
           console.log('FID:', entry.processingStart - entry.startTime);
         }
@@ -80,8 +84,8 @@ export const trackWebVitals = () => {
     new PerformanceObserver((list) => {
       let cls = 0;
       const entries = list.getEntries();
-      entries.forEach((entry: any) => {
-        if (!entry.hadRecentInput) {
+      entries.forEach((entry: PerformanceEntry & { hadRecentInput?: boolean; value?: number }) => {
+        if (!entry.hadRecentInput && typeof entry.value === 'number') {
           cls += entry.value;
         }
       });

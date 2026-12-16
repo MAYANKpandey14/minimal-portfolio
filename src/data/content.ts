@@ -3,7 +3,7 @@ export const siteContent = {
   personal: {
     name: "Mayank Pandey",
     title: "Freelance Web Designer & Developer",
-    tagline: "I build high-converting websites and web apps that help businesses establish their digital presence and scale online revenue.",
+    tagline: "I build high-converting websites and scalable web applications that help businesses establish digital authority and scale online revenue.",
     email: "mayankpandeyofficial404@gmail.com",
     phone: "+91 7505728099",
     whatsapp: "https://wa.me/917505728099?text=Hi%20Mayank%2C%20I'd%20like%20to%20discuss%20a%20web%20project.",
@@ -12,33 +12,43 @@ export const siteContent = {
   },
   
   navigation: [
-    { href: "#about", label: "About", ariaLabel: "Learn about my approach" },
-    { href: "#services", label: "Services", ariaLabel: "View web design and development services" },
-    { href: "#projects", label: "Projects", ariaLabel: "Browse client websites & case studies" },
-    { href: "#hire-me", label: "Why Me", ariaLabel: "Why hire me for your website" },
-    { href: "#contact", label: "Contact", ariaLabel: "Get a custom project estimate" }
+    { href: "#projects", label: "Projects", ariaLabel: "Browse selected client work and measurable results" },
+    { href: "#hire-me", label: "Process", ariaLabel: "View 4-week execution timeline and sprint roadmap" },
+    { href: "#services", label: "Services", ariaLabel: "View web design and conversion optimization services" },
+    { href: "#about", label: "About", ariaLabel: "Learn about my craft and direct partnership model" },
+    { href: "#contact", label: "Contact", ariaLabel: "Start a project or send an enquiry" }
   ],
 
   services: [
     {
       title: "Custom Web Design & Branding",
-      description: "Bespoke visual design that captures your brand's identity, engages visitors, and establishes digital authority.",
+      description: "Bespoke visual layouts designed to capture your unique brand identity, establish deep trust, and turn first-time visitors into paying clients.",
       icon: "Figma"
     },
     {
       title: "Full-Stack Web Development",
-      description: "Lightning-fast, scalable React & Node web applications engineered for sub-second load times and seamless UX.",
+      description: "Scalable, maintainable web applications engineered with React, Next.js, and TypeScript for ultra-low latency and smooth interactivity.",
       icon: "Code"
     },
     {
+      title: "Product Interfaces & SaaS",
+      description: "Clean, responsive interfaces for internal dashboards, client portals, and SaaS platforms engineered for clarity and cognitive ease.",
+      icon: "Monitor"
+    },
+    {
       title: "SEO & Search Visibility",
-      description: "Optimized technical structure and search engine strategy to drive organic traffic and qualified customer leads.",
+      description: "Comprehensive technical SEO, JSON-LD structured schema, and blazing load speeds that help your business rank at the top of Google searches.",
       icon: "Globe"
     },
     {
       title: "Conversion Rate Optimization",
-      description: "Frictionless user flows, clear CTAs, and engineered layouts designed to maximize leads, calls, and sales.",
+      description: "Engineered call-to-action paths, frictionless form flows, and mobile-first responsive layouts that reliably turn clicks into qualified leads.",
       icon: "Layout"
+    },
+    {
+      title: "E-Commerce & Digital Storefronts",
+      description: "Conversion-optimized e-commerce experiences with secure payment gateway integrations, rapid checkouts, and easy product catalogs.",
+      icon: "ShoppingBag"
     }
   ],
 

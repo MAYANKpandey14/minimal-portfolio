@@ -1,8 +1,7 @@
-
 import { useLocation } from "react-router-dom";
 import { useEffect } from "react";
 import Header from "@/components/Header";
-
+import { ArrowLeft } from "lucide-react";
 
 const NotFound = () => {
   const location = useLocation();
@@ -14,20 +13,26 @@ const NotFound = () => {
   }, [location.pathname]);
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background">
+    <div className="min-h-screen bg-[var(--bg)] flex flex-col justify-between text-[#0b1720]">
       <Header />
-      <div className="text-center max-w-lg px-6">
-        <h1 className="text-8xl font-semibold text-primary mb-2">OOPs</h1>
-        <p className="text-xl text-muted-foreground mb-8">
-          The page you're looking for doesn't exist or has been moved.
+      <div className="text-center max-w-lg mx-auto px-6 py-24 my-auto">
+        <div className="eyebrow mb-3">404 · Page Not Found</div>
+        <h1 className="text-7xl sm:text-8xl font-extrabold tracking-[-0.06em] text-[#0b1720] mb-4">
+          Lost in <span className="display-accent">space.</span>
+        </h1>
+        <p className="body text-base text-[#58656a] mb-8 leading-relaxed">
+          The page or route you're looking for doesn't exist or has moved to a new destination.
         </p>
         <a 
           href="/" 
-          className="inline-flex h-11 items-center justify-center rounded-md bg-primary px-8 text-sm font-medium text-primary-foreground shadow transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+          className="btn btn-dark inline-flex items-center gap-2"
         >
-          
-          Return to Home
+          <ArrowLeft size={16} />
+          <span>Return to Homepage</span>
         </a>
+      </div>
+      <div className="py-6 text-center text-xs text-[#7d898d] border-t border-[#e3e8e6]">
+        <span>© {new Date().getFullYear()} Mayank Pandey</span>
       </div>
     </div>
   );

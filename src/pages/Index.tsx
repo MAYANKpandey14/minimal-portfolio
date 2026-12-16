@@ -12,7 +12,7 @@ import { siteContent } from "@/data/content";
 
 const Index = () => {
   return (
-    <div className="min-h-screen bg-background text-foreground overflow-hidden">
+    <div className="min-h-screen bg-[var(--bg)] text-[var(--text)] selection:bg-[#08b982]/20 selection:text-[#087a5c]">
       <SEOHead
         title={siteContent.seo.title}
         description={siteContent.seo.description}
@@ -20,46 +20,33 @@ const Index = () => {
         structuredData={siteContent.structuredData}
       />
 
-      {/* Organic Grain Texture Overlay */}
-      <svg
-        className="pointer-events-none fixed inset-0 z-50 h-full w-full opacity-[0.015]"
-        xmlns="http://www.w3.org/2000/svg"
-        aria-hidden="true"
-      >
-        <filter id="noiseFilter">
-          <feTurbulence
-            type="fractalNoise"
-            baseFrequency="0.8"
-            numOctaves="3"
-            stitchTiles="stitch"
-          />
-        </filter>
-        <rect width="100%" height="100%" filter="url(#noiseFilter)" />
-      </svg>
-
-      {/* Decorative Organic Floating Background Blobs */}
-      <div className="fixed inset-0 -z-10 overflow-hidden pointer-events-none" aria-hidden="true">
-        <div className="absolute top-[10%] right-[5%] w-[40vw] h-[40vw] max-w-[500px] max-h-[500px] rounded-full bg-accent/10 blur-[100px] animate-float" style={{ animationDuration: '12s' }}></div>
-        <div className="absolute bottom-[10%] left-[5%] w-[35vw] h-[35vw] max-w-[450px] max-h-[450px] rounded-full bg-primary/10 blur-[90px] animate-float" style={{ animationDuration: '16s', animationDelay: '-4s' }}></div>
-      </div>
-
       <Header />
 
       <main id="main-content" role="main">
         <Hero />
-        <About />
-        <Skills />
         <Projects />
         <HireMe />
-        <section id="book" className="section-container">
-          <div className="text-center mb-10">
-            <h2 className="section-heading">Schedule a Meeting</h2>
-            <p className="section-subheading max-w-2xl mx-auto">
-              Ready to discuss your project? Pick a time that works for you.
-            </p>
+        <Skills />
+        <About />
+
+        {/* Schedule a Discovery Meeting */}
+        <section id="book" className="py-16 sm:py-20 relative">
+          <div className="max-w-[1180px] mx-auto px-5 sm:px-8">
+            <div className="max-w-[720px] mb-10 text-left">
+              <div className="eyebrow mb-2">Calendar Booking</div>
+              <h2 className="section-title text-[#0b1720]">
+                Schedule a 30-minute{' '}
+                <span className="display-accent">consultation.</span>
+              </h2>
+              <p className="body-lg mt-3 text-[#58656a]">
+                Pick a time that works best for you to discuss project goals, architecture, or conversion strategy.
+              </p>
+            </div>
+            
+            <Booker eventSlug="30min" calUsername="mayankpandey404" />
           </div>
-          <Booker eventSlug="30min" calUsername="mayankpandey404" />
         </section>
+
         <Contact />
       </main>
 
