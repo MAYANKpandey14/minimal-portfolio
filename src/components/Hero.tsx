@@ -10,11 +10,14 @@ const Hero = () => {
       <div className="max-w-[1180px] mx-auto px-5 sm:px-8">
         <div className="max-w-[880px] mx-auto text-center">
           
-          {/* Eyebrow Label with Tasteful Handwritten Accent */}
-          <div className="inline-flex items-center gap-2 mb-3 text-[#087a5c] pointer-events-none select-none">
-            <span className="eyebrow !text-[#7d898d] !mb-0">Websites Engineered for Revenue</span>
-            <span className="text-[#d1dad6]">·</span>
-            <span className="scribble-word text-xl">built to convert</span>
+          {/* Eyebrow Label: "built to convert" shifted right with hand-drawn arrow */}
+          <div className="flex items-center justify-center mb-3 text-[#087a5c] pointer-events-none select-none">
+            <div className="inline-flex items-center gap-1.5 ml-36 sm:ml-56">
+              <svg className="scribble-svg w-[44px] h-[28px] -scale-x-100" viewBox="0 0 70 45" aria-hidden="true">
+                <path d="M 8 10 C 26 8, 44 18, 60 36 M 48 33 L 60 36 L 56 24" />
+              </svg>
+              <span className="scribble-word text-xl">built to convert</span>
+            </div>
           </div>
 
           {/* Main Display Headline with Signature Serif Italic Accent & Hand-Drawn Underline */}
@@ -34,7 +37,7 @@ const Hero = () => {
 
           {/* Supporting Copy Focused 100% on Client Business Outcome */}
           <p className="body-lg text-[#58656a] max-w-[660px] mx-auto leading-relaxed text-base sm:text-lg">
-            I partner with business owners and founders to build custom websites that command instant market authority, look distinctly high-end, and turn casual visitors into paying customers.
+            If your current website looks like a template, loads slowly on mobile, or fails to bring in inquiries, I fix it. I partner with founders to build fast, credible websites that turn visitors into booked calls and quotes.
           </p>
 
           {/* Direct Conversion Actions with Tasteful Marginalia */}

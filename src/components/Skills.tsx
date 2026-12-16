@@ -3,38 +3,38 @@ import { Layout, Code, Monitor, Globe, TrendingUp, ShoppingBag, ArrowRight } fro
 const services = [
   {
     icon: Layout,
-    title: "Bespoke Web Design & Branding",
-    description: "Unique visual layouts that elevate your business above competitors, project immediate institutional trust, and justify premium pricing.",
-    tags: ["Brand Authority", "Visual Prestige", "Figma Prototypes"]
+    title: "Custom Web Design & Positioning",
+    description: "Stand out from competitors using generic templates. Clear messaging and custom layouts that earn buyer trust in seconds.",
+    tags: ["Clear Positioning", "Custom UI", "Figma Prototypes"]
   },
   {
     icon: Code,
-    title: "High-Performance Web Platforms",
-    description: "Lightning-fast web platforms engineered to load in under a second so impatient visitors never bounce to your rivals.",
+    title: "Fast, Mobile-First Builds",
+    description: "Stop losing impatient mobile visitors to slow load times. Engineered for sub-second performance and rock-solid uptime.",
     tags: ["Sub-Second Load", "Reliable Uptime", "Mobile-First"]
   },
   {
     icon: Monitor,
-    title: "Client Portals & Internal Tools",
-    description: "Clean, intuitive dashboards and client portals that streamline customer onboarding, appointments, and daily business operations.",
+    title: "Client Portals & Booking Flows",
+    description: "Replace messy email threads with clean client portals, appointment schedulers, and automated onboarding.",
     tags: ["Client Portals", "Workflow Automation", "Clear Dashboards"]
   },
   {
     icon: Globe,
-    title: "Google Ranking & SEO Visibility",
-    description: "Engineered with structured schema and high Core Web Vitals to help your business rank at the top of Google searches and capture organic buyers.",
-    tags: ["Google Top Ranks", "Rich Snippets", "Organic Inbound"]
+    title: "Search-Ready Structure & SEO",
+    description: "Built with clean semantic markup and strong Core Web Vitals so buyers searching on Google actually find you.",
+    tags: ["Google Visibility", "Rich Snippets", "Organic Inbound"]
   },
   {
     icon: TrendingUp,
-    title: "Conversion Rate Optimization (CRO)",
-    description: "Strategic call-to-action paths, frictionless form flows, and 1-click WhatsApp routing that reliably turn clicks into qualified inquiries.",
+    title: "Lead Capture & Inquiry Routing",
+    description: "No more buried contact forms. Direct WhatsApp routing, clear CTAs, and frictionless quote requests that turn clicks into leads.",
     tags: ["Lead Capture", "1-Click WhatsApp", "Zero Friction"]
   },
   {
     icon: ShoppingBag,
-    title: "E-Commerce & Digital Storefronts",
-    description: "Frictionless online buying experiences with rapid mobile checkout, secure payment gateways, and straightforward catalog management.",
+    title: "E-Commerce & Storefronts",
+    description: "Fast mobile browsing, straightforward catalog management, and smooth checkout flows that don't drop buyers at payment.",
     tags: ["Fast Checkout", "Secure Payments", "Mobile Sales"]
   }
 ];
@@ -49,10 +49,10 @@ const Skills = () => {
             <div className="eyebrow mb-2.5">03 · Services &amp; Capabilities</div>
             <h2 id="services-heading" className="section-title text-[#0b1720]">
               What I build for{' '}
-              <span className="display-accent">ambitious businesses.</span>
+              <span className="display-accent">growing businesses.</span>
             </h2>
             <p className="body-lg mt-3.5">
-              From standalone high-converting marketing websites to complex web applications, every build is crafted to deliver measurable business outcomes.
+              Whether you&apos;re launching from scratch or replacing a site that isn&apos;t converting, every build is focused on speed, clarity, and lead capture.
             </p>
           </div>
           

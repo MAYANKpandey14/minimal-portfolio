@@ -13,10 +13,9 @@ const Footer = () => {
               aria-label="Mayank Pandey home"
             >
               <span>mayankpandey</span>
-              <span className="brand-dot" aria-hidden="true" />
             </a>
             <p className="small text-[#58656a] mt-3.5 max-w-[360px] leading-relaxed">
-              Developer, web designer, and digital builder. Engineered for high performance, deep client trust, and measurable business revenue.
+              Web designer &amp; developer helping founders and growing businesses build fast, trustworthy websites that convert.
             </p>
             <div className="mt-4 flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-[#08b982]" />
@@ -44,22 +43,6 @@ const Footer = () => {
           <div>
             <div className="eyebrow mb-3.5">Let's Connect</div>
             <div className="flex flex-col gap-2.5">
-              <a 
-                href={siteContent.social.linkedin} 
-                target="_blank" 
-                rel="noopener noreferrer" 
-                className="text-xs sm:text-[13px] text-[#58656a] hover:text-[#087a5c] transition-colors"
-              >
-                LinkedIn Profile →
-              </a>
-              <a 
-                href={siteContent.social.github} 
-                target="_blank" 
-                rel="noopener noreferrer" 
-                className="text-xs sm:text-[13px] text-[#58656a] hover:text-[#087a5c] transition-colors"
-              >
-                GitHub Code →
-              </a>
               <a 
                 href={siteContent.social.whatsapp} 
                 target="_blank" 

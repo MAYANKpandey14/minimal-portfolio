@@ -1,6 +1,5 @@
 import Cal, { getCalApi } from "@calcom/embed-react";
 import { useEffect, useState, useRef } from "react";
-import { useTheme } from "next-themes";
 import { Calendar } from "lucide-react";
 
 interface BookerProps {
@@ -16,8 +15,7 @@ export default function Booker({
     view = "month_view",
     className
 }: BookerProps) {
-    const { resolvedTheme } = useTheme();
-    const calTheme = resolvedTheme === "dark" ? "dark" : "light";
+    const calTheme = "light" as const;
     const [isInView, setIsInView] = useState(false);
     const containerRef = useRef<HTMLDivElement>(null);
 

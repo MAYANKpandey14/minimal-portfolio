@@ -11,7 +11,7 @@ const timelineSteps = [
     week: "Week 02",
     phase: "Design & Copy Flow",
     icon: Layout,
-    description: "Interactive visual designs crafted to establish market prestige, overcome customer objections, and drive action."
+    description: "Clear, conversion-focused layouts and messaging designed to answer buyer questions and guide them to inquire."
   },
   {
     week: "Week 03",
@@ -56,16 +56,21 @@ const HireMe = () => {
               {timelineSteps.map((step, sIdx) => {
                 const Icon = step.icon;
                 return (
-                  <div key={sIdx} className="timeline-event">
-                    <div className="timeline-node">
-                      <Icon size={16} />
+                  <div
+                    key={sIdx}
+                    className="timeline-event pb-5 border-b border-[#e3e8e6] last:border-b-0 last:pb-0"
+                  >
+                    <div className="timeline-node mt-0.5">
+                      <Icon size={20} strokeWidth={1.85} />
                     </div>
-                    <div className="p-4 rounded-xl border border-[#e3e8e6] bg-[#f7f8f7]">
-                      <div className="flex items-center justify-between text-xs font-bold text-[#7d898d]">
-                        <span className="text-[#087a5c] uppercase tracking-wider">{step.week}</span>
-                        <span className="text-[#0b1720] font-extrabold">{step.phase}</span>
+                    <div>
+                      <div className="text-[10px] font-bold uppercase tracking-[0.08em] text-[#087a5c]">
+                        {step.week}
                       </div>
-                      <p className="small text-[#58656a] mt-1.5 leading-relaxed">
+                      <h4 className="text-base font-bold text-[#0b1720] mt-0.5">
+                        {step.phase}
+                      </h4>
+                      <p className="text-sm text-[#58656a] mt-1 leading-relaxed">
                         {step.description}
                       </p>
                     </div>
@@ -80,9 +85,9 @@ const HireMe = () => {
             <div>
               {/* Header with single purposeful editorial annotation */}
               <div className="flex items-center justify-between mb-4">
-                <div className="eyebrow">Editorial Philosophy</div>
+                <div className="eyebrow">How We Build</div>
                 <div className="hidden sm:inline-flex items-center gap-1.5 text-[#087a5c] pointer-events-none select-none">
-                  <span className="scribble-word text-xl">systems &gt; pages</span>
+                  <span className="scribble-word text-xl">built to convert</span>
                   <svg className="scribble-svg w-[36px] h-[18px]" viewBox="0 0 80 40" aria-hidden="true">
                     <path d="M 6 20 C 26 14, 52 14, 72 20 M 60 12 L 72 20 L 60 28" />
                   </svg>
@@ -90,10 +95,10 @@ const HireMe = () => {
               </div>
 
               <div className="text-3xl sm:text-4xl lg:text-[40px] font-extrabold tracking-tight text-[#0b1720] leading-[1.1]">
-                Design it clean.<br />
-                Build it{' '}
+                Turn visitors into<br />
+                paying{' '}
                 <span className="scribble-wrap text-[#087a5c]">
-                  properly.
+                  clients.
                   <svg className="scribble-underline" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true">
                     <path d="M2 12c18 5 32-3 47 1 18 4 30 1 49-4" />
                   </svg>
@@ -101,17 +106,17 @@ const HireMe = () => {
               </div>
 
               <p className="body text-sm mt-5 text-[#58656a] leading-relaxed">
-                A good website is not just a digital business card. It is your best salesperson, working 24/7 with zero downtime to position your brand with prestige and convert inbound traffic.
+                Most business websites lose good leads because they look generic, load slowly on mobile, or hide the next step. We fix that with clear positioning, fast engineering, and direct inquiry flows that make it easy for buyers to reach you.
               </p>
 
               <div className="mt-8 space-y-3 pt-6 border-t border-[#08b982]/20">
                 <div className="flex items-center gap-2 text-xs font-semibold text-[#087a5c]">
-                  <span className="scribble-word text-lg">make it useful</span>
-                  <span className="text-[#7d898d] font-normal">· zero filler, focus on clarity</span>
+                  <span className="scribble-word text-lg">clear offer</span>
+                  <span className="text-[#7d898d] font-normal">· visitors understand what you do in 5 seconds</span>
                 </div>
                 <div className="flex items-center gap-2 text-xs font-semibold text-[#087a5c]">
-                  <span className="scribble-word text-lg">ship on time</span>
-                  <span className="text-[#7d898d] font-normal">· weekly milestones with recorded demo reviews</span>
+                  <span className="scribble-word text-lg">easy to contact</span>
+                  <span className="text-[#7d898d] font-normal">· direct WhatsApp, forms, and calendar booking</span>
                 </div>
               </div>
             </div>
@@ -119,10 +124,10 @@ const HireMe = () => {
             <div className="mt-8 pt-6 border-t border-[#08b982]/20">
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <span className="text-xs font-semibold text-[#087a5c]">
-                  Direct senior execution · Zero agency bloat
+                  4-week delivery · Built for founders &amp; growing teams
                 </span>
                 <a href="#contact" className="btn btn-dark w-full sm:w-auto justify-center">
-                  <span>Start your project now</span>
+                  <span>Start your project</span>
                   <ArrowRight size={14} />
                 </a>
               </div>

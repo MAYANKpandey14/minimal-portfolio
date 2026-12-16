@@ -72,31 +72,25 @@ const Contact = () => {
           <div className="max-w-[760px]">
             <div className="eyebrow mb-2.5">05 · Start a Project</div>
             <h2 id="contact-heading" className="section-title text-[#0b1720]">
-              Every important action should end with a{' '}
-              <span className="display-accent">clear next step.</span>
+              Ready to fix your website and get{' '}
+              <span className="display-accent">more inquiries?</span>
             </h2>
             <p className="body-lg mt-3.5">
-              Ready to build a website that delivers results? Send your project brief below, schedule a quick discovery call, or drop a line on WhatsApp.
+              Share a quick brief below, book a 30-minute discovery call, or message me directly on WhatsApp. I&apos;ll reply within 12 hours.
             </p>
           </div>
 
-          <div className="flex items-center gap-6 self-start md:self-end">
-            <div className="scribble-arrow shrink-0 hidden sm:flex">
-              <span className="scribble-note">make it easy<br />to say hello.</span>
-              <svg className="scribble-svg w-[88px] h-[50px]" viewBox="0 0 96 54" aria-hidden="true">
-                <path d="M 10 14 C 36 12, 58 22, 78 42 M 65 38 L 78 42 L 74 29" />
-              </svg>
-            </div>
-
-            <div className="inline-flex items-center gap-2 text-xs font-bold text-[#087a5c] self-end sm:self-center">
-              <span className="w-2 h-2 rounded-full bg-[#08b982] animate-pulse" />
-              <span>Currently Accepting New Projects</span>
-            </div>
-          </div>
         </div>
 
         {/* 2-Column Contact Block */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start relative">
+          {/* Scribble Arrow above top-right of the Project Enquiry Form card */}
+          <div className="shrink-0 hidden lg:inline-flex items-start gap-2 absolute -top-11 right-2 pointer-events-none select-none z-10 text-[#087a5c]">
+            <svg className="scribble-svg w-[72px] h-[42px] -scale-x-100 mt-1" viewBox="0 0 96 54" aria-hidden="true">
+              <path d="M 10 14 C 36 12, 58 22, 78 42 M 65 38 L 78 42 L 74 29" />
+            </svg>
+            <span className="scribble-word text-lg leading-tight">reply within<br />12 hours.</span>
+          </div>
           {/* Left Column: Direct Outreach & Availability Info */}
           <article className="surface surface-pad flex flex-col justify-between h-full">
             <div>
@@ -164,14 +158,6 @@ const Contact = () => {
               </div>
             </div>
 
-            <div className="mt-8 pt-6 border-t border-[#e3e8e6]">
-              <div className="flex items-center gap-3">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#08b982] animate-ping" />
-                <span className="text-xs font-bold text-[#087a5c]">
-                  Next build window available: Immediate start
-                </span>
-              </div>
-            </div>
           </article>
 
           {/* Right Column: Structured Project Enquiry Form */}

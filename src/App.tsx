@@ -10,12 +10,11 @@ import { SpeedInsights } from "@vercel/speed-insights/react";
 
 import { trackWebVitals } from "@/lib/performance";
 import { useEffect } from "react";
-import { ThemeProvider } from "next-themes";
+import Lenis from "lenis";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import Proposal from "./pages/Proposal";
 import CursorFollower from "@/components/CursorFollower";
-import ThemeToggle from "@/components/ThemeToggle";
 
 const queryClient = new QueryClient();
 
@@ -23,28 +22,47 @@ const App = () => {
   useEffect(() => {
     // Initialize performance tracking
     trackWebVitals();
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+
+    const lenis = new Lenis({
+      duration: 1.1,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+    });
+
+    let rafId = 0;
+    const raf = (time: number) => {
+      lenis.raf(time);
+      rafId = requestAnimationFrame(raf);
+    };
+    rafId = requestAnimationFrame(raf);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      lenis.destroy();
+    };
   }, []);
 
   return (
     <ErrorBoundary>
       <QueryClientProvider client={queryClient}>
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          <TooltipProvider>
-            <BrowserRouter>
-              <CursorFollower />
-              <SkipNavigation />
-              <ThemeToggle />
-              <Toaster />
-              <Sonner />
-              <Routes>
-                <Route path="/" element={<Index />} />
-                <Route path="/proposal" element={<Proposal />} />
-                {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-                <Route path="*" element={<NotFound />} />
-              </Routes>
-            </BrowserRouter>
-          </TooltipProvider>
-        </ThemeProvider>
+        <TooltipProvider>
+          <BrowserRouter>
+            <CursorFollower />
+            <SkipNavigation />
+            <Toaster />
+            <Sonner />
+            <Routes>
+              <Route path="/" element={<Index />} />
+              <Route path="/proposal" element={<Proposal />} />
+              {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </BrowserRouter>
+        </TooltipProvider>
       </QueryClientProvider>
       <Analytics />
       <SpeedInsights />

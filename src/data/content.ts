@@ -4,7 +4,7 @@ export const siteContent = {
     name: "Mayank Pandey",
     title: "Freelance Web Designer & Developer",
     tagline: "I build high-converting websites and scalable web applications that help businesses establish digital authority and scale online revenue.",
-    email: "mayankpandeyofficial404@gmail.com",
+    email: "mayankbuilds.dev@gmail.com",
     phone: "+91 7505728099",
     whatsapp: "https://wa.me/917505728099?text=Hi%20Mayank%2C%20I'd%20like%20to%20discuss%20a%20web%20project.",
     location: "India",
@@ -56,7 +56,7 @@ export const siteContent = {
     linkedin: "https://www.linkedin.com/in/mayankpandey-21a5bb195/",
     github: "https://github.com/MAYANKpandey14",
     whatsapp: "https://wa.me/917505728099?text=Hi%20Mayank%2C%20I'd%20like%20to%20discuss%20a%20web%20project.",
-    email: "mayankpandeyofficial404@gmail.com"
+    email: "mayankbuilds.dev@gmail.com"
   },
 
   seo: {
@@ -84,7 +84,7 @@ export const siteContent = {
         "name": "Mayank Pandey",
         "jobTitle": "Freelance Web Designer & Developer",
         "description": "Freelance web designer & developer helping businesses establish digitally and scale online revenue.",
-        "email": "mayankpandeyofficial404@gmail.com",
+        "email": "mayankbuilds.dev@gmail.com",
         "telephone": "+91-7505728099",
         "url": "https://mayankpandey.dev",
         "image": "https://mayankpandey.dev/og-image.png",

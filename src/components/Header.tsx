@@ -37,23 +37,27 @@ const Header = () => {
   return (
     <header
       className={cn(
-        "sticky top-0 z-50 transition-all duration-300 w-full",
+        "sticky top-0 z-50 mx-auto transition-[max-width,transform,border-radius,background-color,box-shadow,border-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform",
         scrolled
-          ? "border-b border-[#e3e8e6]/90 bg-[#f7f8f7]/85 backdrop-blur-xl shadow-xs"
-          : "border-b border-transparent bg-[#f7f8f7]/60 backdrop-blur-md"
+          ? "translate-y-3 max-w-[900px] w-[calc(100%-2rem)] rounded-2xl border border-[#e3e8e6]/90 bg-[#f7f8f7]/90 backdrop-blur-xl shadow-lg"
+          : "translate-y-0 max-w-[1440px] w-full rounded-none border-b border-transparent bg-[#f7f8f7]/60 backdrop-blur-md"
       )}
       role="banner"
       aria-label="Site navigation"
     >
-      <div className="max-w-[1180px] mx-auto px-5 sm:px-8 h-[72px] flex items-center justify-between gap-6">
+      <div
+        className={cn(
+          "max-w-[1180px] mx-auto px-5 sm:px-8 flex items-center justify-between gap-6 transition-[height] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
+          scrolled ? "h-[60px]" : "h-[72px]"
+        )}
+      >
         {/* Brand */}
         <a 
           href="#top" 
-          className="font-extrabold text-base tracking-[-0.045em] inline-flex items-center gap-1.5 text-[#0b1720] hover:opacity-85 transition-opacity"
+          className="font-extrabold text-lg sm:text-xl tracking-[-0.045em] inline-flex items-center gap-1.5 text-[#0b1720] hover:opacity-85 transition-opacity"
           aria-label="Mayank Pandey home"
         >
           <span>mayankpandey</span>
-          <span className="brand-dot" aria-hidden="true" />
         </a>
 
         {/* Desktop Navigation Links */}

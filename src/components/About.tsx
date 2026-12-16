@@ -9,11 +9,11 @@ const About = () => {
           <div className="max-w-[720px]">
             <div className="eyebrow mb-2.5">04 · Craft &amp; Partnership Model</div>
             <h2 id="about-heading" className="section-title text-[#0b1720]">
-              Built with purpose. Engineered for{' '}
+              Built for{' '}
               <span className="display-accent">measurable growth.</span>
             </h2>
             <p className="body-lg mt-3.5">
-              I partner directly with business owners, founders, and growing companies to build high-converting websites that stand out and scale customer revenue.
+              You work directly with the person designing and building your site—no account managers, no hand-offs, and no agency bloat.
             </p>
           </div>
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#e8faf3] text-[#087a5c] text-xs font-bold self-start md:self-end">
@@ -50,9 +50,9 @@ const About = () => {
               <div className="icon-box mb-5 group-hover:scale-105 group-hover:bg-[#08b982]/20 transition-all">
                 <Sparkles size={20} className="stroke-[2.2]" />
               </div>
-              <h3 className="card-title text-[#0b1720] group-hover:text-[#087a5c] transition-colors">Digital Brand Authority</h3>
+              <h3 className="card-title text-[#0b1720] group-hover:text-[#087a5c] transition-colors">Custom Design &amp; Messaging</h3>
               <p className="body text-sm mt-2.5">
-                Custom visual layouts that instantly convey market dominance, institutional credibility, and high-end brand prestige.
+                No cookie-cutter templates. We structure your site so visitors immediately understand what you offer and why they should trust you.
               </p>
             </div>
             <div className="mt-6 pt-4 border-t border-[#e3e8e6] flex items-center justify-between">
@@ -69,7 +69,7 @@ const About = () => {
               </div>
               <h3 className="card-title text-[#0b1720] group-hover:text-[#087a5c] transition-colors">Conversion-First Engineering</h3>
               <p className="body text-sm mt-2.5">
-                Every layout, headline, and button is positioned with one goal: reducing customer hesitation and maximizing qualified quotation inquiries.
+                Every headline, section, and button is placed to reduce hesitation and make requesting a quote or booking a call effortless.
               </p>
             </div>
             <div className="mt-6 pt-4 border-t border-[#e3e8e6] flex items-center justify-between">
@@ -90,7 +90,7 @@ const About = () => {
               </div>
               <div className="divider my-5 bg-white/10" />
               <p className="small text-white/65 leading-relaxed">
-                Fast websites convert better. By optimizing assets, bundle sizes, and server responses, your site captures visitors before they bounce.
+                Slow websites lose buyers before they even read your offer. Optimized assets and clean code keep your site fast on every device.
               </p>
             </div>
             <div className="mt-6 inline-flex items-center gap-1.5 text-xs font-bold text-[#41dfa9]">

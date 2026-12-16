@@ -335,7 +335,7 @@
 ========================================================== */
 .card-anatomy {
   display: grid;
-  grid-template-columns: 1fr 1.05fr;
+  grid-template-columns: 1fr;
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
@@ -349,42 +349,18 @@
   box-shadow: var(--shadow-md);
 }
 
-@media (max-width: 1024px) {
-  .card-anatomy {
-    grid-template-columns: 1fr;
-  }
-}
-
 .card-anatomy-media {
-  min-height: 320px;
+  display: block;
+  width: 100%;
   position: relative;
   overflow: hidden;
-  background:
-    radial-gradient(circle at 72% 34%, rgba(65, 223, 169, 0.27), transparent 25%),
-    linear-gradient(145deg, #e8f2ee, #cbded6);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 32px;
+  background: #f4f7f5;
+  border-bottom: 1px solid var(--border);
+  padding: 0;
 }
 
 .dark .card-anatomy-media {
-  background:
-    radial-gradient(circle at 72% 34%, rgba(65, 223, 169, 0.15), transparent 25%),
-    linear-gradient(145deg, #0e2a24, #081a17);
-}
-
-.card-anatomy-media::before {
-  content: "";
-  position: absolute;
-  inset: 18px;
-  border: 1px dashed rgba(11, 23, 32, 0.17);
-  border-radius: 18px;
-  pointer-events: none;
-}
-
-.dark .card-anatomy-media::before {
-  border-color: rgba(255, 255, 255, 0.12);
+  background: #081a17;
 }
 
 .anatomy-callout {
