@@ -63,7 +63,7 @@ const Footer = () => {
 
         {/* Footer Bottom Legal Bar */}
         <div className="pt-6 border-t border-[#e3e8e6] flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-[#7d898d]">
-          <span>© {new Date().getFullYear()} Mayank Pandey. Built with the Visual Design System v1.0</span>
+          <span>© {new Date().getFullYear()} Mayank Pandey.</span>
           <span>High-Converting Websites &amp; Scalable React Applications</span>
         </div>
       </div>

@@ -83,15 +83,9 @@ const HireMe = () => {
           {/* Editorial Philosophy Surface */}
           <div className="surface surface-tinted surface-pad flex flex-col justify-between h-full min-h-[460px] relative overflow-hidden">
             <div>
-              {/* Header with single purposeful editorial annotation */}
+              {/* Header */}
               <div className="flex items-center justify-between mb-4">
                 <div className="eyebrow">How We Build</div>
-                <div className="hidden sm:inline-flex items-center gap-1.5 text-[#087a5c] pointer-events-none select-none">
-                  <span className="scribble-word text-xl">built to convert</span>
-                  <svg className="scribble-svg w-[36px] h-[18px]" viewBox="0 0 80 40" aria-hidden="true">
-                    <path d="M 6 20 C 26 14, 52 14, 72 20 M 60 12 L 72 20 L 60 28" />
-                  </svg>
-                </div>
               </div>
 
               <div className="text-3xl sm:text-4xl lg:text-[40px] font-extrabold tracking-tight text-[#0b1720] leading-[1.1]">

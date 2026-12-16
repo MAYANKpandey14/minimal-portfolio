@@ -85,11 +85,11 @@ const Contact = () => {
         {/* 2-Column Contact Block */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start relative">
           {/* Scribble Arrow above top-right of the Project Enquiry Form card */}
-          <div className="shrink-0 hidden lg:inline-flex items-start gap-2 absolute -top-11 right-2 pointer-events-none select-none z-10 text-[#087a5c]">
+          <div className="shrink-0 hidden lg:inline-flex items-start gap-2 absolute -top-14 right-2 pointer-events-none select-none z-10 text-[#087a5c]">
             <svg className="scribble-svg w-[72px] h-[42px] -scale-x-100 mt-1" viewBox="0 0 96 54" aria-hidden="true">
               <path d="M 10 14 C 36 12, 58 22, 78 42 M 65 38 L 78 42 L 74 29" />
             </svg>
-            <span className="scribble-word text-lg leading-tight">reply within<br />12 hours.</span>
+            <span className="scribble-word text-lg leading-tight -mt-1">reply within<br />12 hours.</span>
           </div>
           {/* Left Column: Direct Outreach & Availability Info */}
           <article className="surface surface-pad flex flex-col justify-between h-full">
