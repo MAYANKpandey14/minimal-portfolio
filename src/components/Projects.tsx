@@ -46,11 +46,11 @@ const projects: Project[] = [
     solutionDelivered: "Interactive 3D point-cloud hero, architectural editorial layout, and streamlined project initialization flow.",
     metricScribble: "AI-native flagship",
     solutionHighlights: ["3D Point-Cloud Hero", "Editorial Architecture", "Zero-to-One R&D Showcase"],
-    previewUrl: "https://netrai.in/",
+    previewUrl: "https://netraai.co.in/",
     imageWebp: netraiWebp,
     imageAvif: netraiAvif,
     imageAlt: "Netra AI — Spatial Intelligence & AI Engineering Lab",
-    liveDomain: "netrai.in",
+    liveDomain: "netraai.co.in",
     featured: true,
   },
   {
